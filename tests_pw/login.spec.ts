@@ -14,5 +14,18 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+// Ажил 3: AI (Claude Opus 5.5)-ийн санал болгосон "self-healing" локатор.
+// demo-v2.html-ийн DOM-оос: id алга болсон тул form доторх submit товчийг
+// текстээр нь нарийсгаж барина (class .btn-primary нь загварын класс тул сонгоогүй).
+test(`self-healing локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  const btn = page.locator('form button[type="submit"]:has-text("Нэвтрэх")');
+  await expect(btn).toHaveCount(1);
+  await btn.click();
+});
+
+// Ажил 3: семантик локатор — хэрэглэгчийн харж буйгаар (role + accessible name)
+test(`семантик (semantic) локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  await page.getByRole('button', { name: 'Нэвтрэх' }).click();
+});
