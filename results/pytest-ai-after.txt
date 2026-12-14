@@ -1,0 +1,37 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\azjar\Automation\lab14-QAtest\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\azjar\Automation\lab14-QAtest
+configfile: pyproject.toml
+collecting ... collected 28 items
+
+tests_ai/test_validators.py::test_valid_emails[a@b.co] PASSED            [  3%]
+tests_ai/test_validators.py::test_valid_emails[user@example.com] PASSED  [  7%]
+tests_ai/test_validators.py::test_valid_emails[first.last@mail.example.org] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_emails[a@sub.test.com] PASSED    [ 14%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[userexample.com] PASSED [ 17%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@@b.com] PASSED  [ 21%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@b@c.com] PASSED [ 25%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[user@localhost] PASSED [ 28%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[a@bcom] PASSED      [ 32%]
+tests_ai/test_validators.py::test_rule2_dot_only_before_at_is_not_enough PASSED [ 35%]
+tests_ai/test_validators.py::test_rule2_empty_domain_label PASSED        [ 39%]
+tests_ai/test_validators.py::test_rule3_empty_local_part PASSED          [ 42%]
+tests_ai/test_validators.py::test_rule4_test_com_rejected PASSED         [ 46%]
+tests_ai/test_validators.py::test_rule4_test_com_uppercase_rejected PASSED [ 50%]
+tests_ai/test_validators.py::test_rule4_similar_domain_allowed PASSED    [ 53%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[] PASSED      [ 57%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[a] PASSED     [ 60%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[abc123] PASSED [ 64%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[Abcd123] PASSED [ 67%]
+tests_ai/test_validators.py::test_boundary_length_7_is_weak PASSED       [ 71%]
+tests_ai/test_validators.py::test_boundary_length_8_letters_and_digit_is_strong PASSED [ 75%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[abcdefgh] PASSED [ 78%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[12345678] PASSED [ 82%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[!@#$%^&*] PASSED [ 85%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[password1] PASSED [ 89%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[1234567a] PASSED [ 92%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[Abc12345] PASSED [ 96%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[a1!a1!a1] PASSED [100%]
+
+============================= 28 passed in 0.08s ==============================
