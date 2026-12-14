@@ -3,7 +3,7 @@
 - **Овог нэр:** С. Азжаргад
 - **Оюутны код:** B232270052
 - **Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)
-- **Орчин:** Windows, Git Bash (MINGW64)
+- **Орчин:** Windows, cmd.exe
 - **AI туслах:** Claude Opus 5.5 (claude.ai). Prompt бүр `prompts/ajil1.md … ajil5.md`-д.
 
 Хувилбаруудын гаралт (`python --version`, `pytest --version`, `node -v`, `npx playwright --version`):

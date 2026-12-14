@@ -1,0 +1,140 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\azjar\Automation\lab14-QAtest\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\azjar\Automation\lab14-QAtest
+configfile: pyproject.toml
+collecting ... collected 28 items
+
+tests_ai/test_validators.py::test_valid_emails[a@b.co] PASSED            [  3%]
+tests_ai/test_validators.py::test_valid_emails[user@example.com] PASSED  [  7%]
+tests_ai/test_validators.py::test_valid_emails[first.last@mail.example.org] PASSED [ 10%]
+tests_ai/test_validators.py::test_valid_emails[a@sub.test.com] PASSED    [ 14%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[userexample.com] PASSED [ 17%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@@b.com] FAILED  [ 21%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@b@c.com] FAILED [ 25%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[user@localhost] FAILED [ 28%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[a@bcom] FAILED      [ 32%]
+tests_ai/test_validators.py::test_rule2_dot_only_before_at_is_not_enough FAILED [ 35%]
+tests_ai/test_validators.py::test_rule2_empty_domain_label FAILED        [ 39%]
+tests_ai/test_validators.py::test_rule3_empty_local_part FAILED          [ 42%]
+tests_ai/test_validators.py::test_rule4_test_com_rejected PASSED         [ 46%]
+tests_ai/test_validators.py::test_rule4_test_com_uppercase_rejected FAILED [ 50%]
+tests_ai/test_validators.py::test_rule4_similar_domain_allowed PASSED    [ 53%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[] PASSED      [ 57%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[a] PASSED     [ 60%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[abc123] PASSED [ 64%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[Abcd123] PASSED [ 67%]
+tests_ai/test_validators.py::test_boundary_length_7_is_weak PASSED       [ 71%]
+tests_ai/test_validators.py::test_boundary_length_8_letters_and_digit_is_strong PASSED [ 75%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[abcdefgh] PASSED [ 78%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[12345678] PASSED [ 82%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[!@#$%^&*] PASSED [ 85%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[password1] PASSED [ 89%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[1234567a] PASSED [ 92%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[Abc12345] PASSED [ 96%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[a1!a1!a1] PASSED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_rule1_exactly_one_at[a@@b.com] _____________________
+
+email = 'a@@b.com'
+
+    @pytest.mark.parametrize("email", [
+        "userexample.com",         # 0 ширхэг
+        "a@@b.com",                # 2 ширхэг (дараалсан)
+        "a@b@c.com",               # 2 ширхэг (тусдаа)
+    ])
+    def test_rule1_exactly_one_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.com')
+
+tests_ai\test_validators.py:29: AssertionError
+____________________ test_rule1_exactly_one_at[a@b@c.com] _____________________
+
+email = 'a@b@c.com'
+
+    @pytest.mark.parametrize("email", [
+        "userexample.com",         # 0 ширхэг
+        "a@@b.com",                # 2 ширхэг (дараалсан)
+        "a@b@c.com",               # 2 ширхэг (тусдаа)
+    ])
+    def test_rule1_exactly_one_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.com')
+
+tests_ai\test_validators.py:29: AssertionError
+___________________ test_rule2_dot_after_at[user@localhost] ___________________
+
+email = 'user@localhost'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "a@bcom",
+    ])
+    def test_rule2_dot_after_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@localhost')
+
+tests_ai\test_validators.py:38: AssertionError
+_______________________ test_rule2_dot_after_at[a@bcom] _______________________
+
+email = 'a@bcom'
+
+    @pytest.mark.parametrize("email", [
+        "user@localhost",
+        "a@bcom",
+    ])
+    def test_rule2_dot_after_at(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@bcom')
+
+tests_ai\test_validators.py:38: AssertionError
+_________________ test_rule2_dot_only_before_at_is_not_enough _________________
+
+    def test_rule2_dot_only_before_at_is_not_enough():
+        # '.' нь '@'-ийн ӨМНӨ байгаа ч ДАРАА байхгүй
+>       assert is_valid_email("first.last@domain") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('first.last@domain')
+
+tests_ai\test_validators.py:43: AssertionError
+________________________ test_rule2_empty_domain_label ________________________
+
+    def test_rule2_empty_domain_label():
+        # '@'-ийн дараа '.' байгаа ч домэйны нэр хоосон
+>       assert is_valid_email("a@.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@.com')
+
+tests_ai\test_validators.py:48: AssertionError
+_________________________ test_rule3_empty_local_part _________________________
+
+    def test_rule3_empty_local_part():
+>       assert is_valid_email("@example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.com')
+
+tests_ai\test_validators.py:53: AssertionError
+___________________ test_rule4_test_com_uppercase_rejected ____________________
+
+    def test_rule4_test_com_uppercase_rejected():
+        # Домэйн нэр том/жижиг үсэг ялгахгүй
+>       assert is_valid_email("A@TEST.COM") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('A@TEST.COM')
+
+tests_ai\test_validators.py:63: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_rule1_exactly_one_at[a@@b.com] - Ass...
+FAILED tests_ai/test_validators.py::test_rule1_exactly_one_at[a@b@c.com] - As...
+FAILED tests_ai/test_validators.py::test_rule2_dot_after_at[user@localhost]
+FAILED tests_ai/test_validators.py::test_rule2_dot_after_at[a@bcom] - Asserti...
+FAILED tests_ai/test_validators.py::test_rule2_dot_only_before_at_is_not_enough
+FAILED tests_ai/test_validators.py::test_rule2_empty_domain_label - Assertion...
+FAILED tests_ai/test_validators.py::test_rule3_empty_local_part - AssertionEr...
+FAILED tests_ai/test_validators.py::test_rule4_test_com_uppercase_rejected - ...
+======================== 8 failed, 20 passed in 0.17s =========================
