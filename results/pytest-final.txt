@@ -1,0 +1,56 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\azjar\Automation\lab14-QAtest\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\azjar\Automation\lab14-QAtest
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 46 items
+
+tests_ai/test_validators.py::test_valid_emails[a@b.co] PASSED            [  2%]
+tests_ai/test_validators.py::test_valid_emails[user@example.com] PASSED  [  4%]
+tests_ai/test_validators.py::test_valid_emails[first.last@mail.example.org] PASSED [  6%]
+tests_ai/test_validators.py::test_valid_emails[a@sub.test.com] PASSED    [  8%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[userexample.com] PASSED [ 10%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@@b.com] PASSED  [ 13%]
+tests_ai/test_validators.py::test_rule1_exactly_one_at[a@b@c.com] PASSED [ 15%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[user@localhost] PASSED [ 17%]
+tests_ai/test_validators.py::test_rule2_dot_after_at[a@bcom] PASSED      [ 19%]
+tests_ai/test_validators.py::test_rule2_dot_only_before_at_is_not_enough PASSED [ 21%]
+tests_ai/test_validators.py::test_rule2_empty_domain_label PASSED        [ 23%]
+tests_ai/test_validators.py::test_rule3_empty_local_part PASSED          [ 26%]
+tests_ai/test_validators.py::test_rule4_test_com_rejected PASSED         [ 28%]
+tests_ai/test_validators.py::test_rule4_test_com_uppercase_rejected PASSED [ 30%]
+tests_ai/test_validators.py::test_rule4_similar_domain_allowed PASSED    [ 32%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[] PASSED      [ 34%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[a] PASSED     [ 36%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[abc123] PASSED [ 39%]
+tests_ai/test_validators.py::test_weak_when_shorter_than_8[Abcd123] PASSED [ 41%]
+tests_ai/test_validators.py::test_boundary_length_7_is_weak PASSED       [ 43%]
+tests_ai/test_validators.py::test_boundary_length_8_letters_and_digit_is_strong PASSED [ 45%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[abcdefgh] PASSED [ 47%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[12345678] PASSED [ 50%]
+tests_ai/test_validators.py::test_medium_when_digit_or_letter_missing[!@#$%^&*] PASSED [ 52%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[password1] PASSED [ 54%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[1234567a] PASSED [ 56%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[Abc12345] PASSED [ 58%]
+tests_ai/test_validators.py::test_strong_when_letter_and_digit[a1!a1!a1] PASSED [ 60%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 63%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 65%]
+test_check_staff.py::test_u2_same_id_other_person_lower_row_is_found PASSED [ 67%]
+test_check_staff.py::test_u2_different_ids_are_clean PASSED              [ 69%]
+test_check_staff.py::test_c1_placeholders_in_required_field_are_found PASSED [ 71%]
+test_check_staff.py::test_c2_placeholder_in_optional_field_is_found PASSED [ 73%]
+test_check_staff.py::test_completeness_clean_and_empty_optional_are_not_flagged PASSED [ 76%]
+test_check_staff.py::test_validity_bad_formats_are_found PASSED          [ 78%]
+test_check_staff.py::test_validity_clean_and_boundary_values_are_not_flagged PASSED [ 80%]
+test_check_staff.py::test_validity_does_not_double_count_placeholders PASSED [ 82%]
+test_check_staff.py::test_consistency_latin_letters_spaces_and_categories_are_found PASSED [ 84%]
+test_check_staff.py::test_consistency_clean_and_hyphenated_name_are_not_flagged PASSED [ 86%]
+test_check_staff.py::test_accuracy_unit_mismatch_and_unknown_unit_are_found PASSED [ 89%]
+test_check_staff.py::test_accuracy_matching_unit_is_not_flagged PASSED   [ 91%]
+test_check_staff.py::test_timeliness_older_than_two_years_is_found PASSED [ 93%]
+test_check_staff.py::test_timeliness_boundary_2024_09_01_is_not_stale PASSED [ 95%]
+test_check_staff.py::test_k_anonymity_unique_combination_is_found PASSED [ 97%]
+test_check_staff.py::test_k_anonymity_shared_combination_is_not_flagged PASSED [100%]
+
+============================= 46 passed in 0.13s ==============================
